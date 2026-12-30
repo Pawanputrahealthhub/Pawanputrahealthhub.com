@@ -978,16 +978,21 @@
     const closeChoiceBtn = document.getElementById('closeChoiceBtn');
     let activeServiceId = null;
 
+    const servicePages = {
+      ambulance: 'ambulance-service-indore.html',
+      homecare: 'home-healthcare-indore.html',
+      equipment: 'medical-equipment-rent-indore.html',
+      freezer: 'indore-dead-body-freezer-box-on-rent.html',
+      hearse: 'antim-sanskar-services-indore.html',
+      shifting: 'indore-patient-shifting-hospital-support.html'
+    };
+
     function openChoiceModal(id) {
       const data = serviceData[id];
       if (!data) return;
       activeServiceId = id;
       choiceModalTitle.textContent = data.title;
-      if (id === 'freezer') {
-        choiceViewServiceLink.href = 'indore-dead-body-freezer-box-on-rent.html';
-      } else {
-        choiceViewServiceLink.href = '#service-details';
-      }
+      choiceViewServiceLink.href = servicePages[id] || 'indore.html';
       serviceChoiceModal.classList.remove('hidden');
       serviceChoiceModal.classList.add('flex');
       document.body.style.overflow = 'hidden';
@@ -1032,14 +1037,8 @@
       });
     });
 
-    choiceViewServiceLink.addEventListener('click', e => {
-      if (activeServiceId === 'freezer') {
-        closeChoiceModal(false);
-        return; // Allow normal navigation + glass-shatter transition to indore-dead-body-freezer-box-on-rent.html
-      }
-      e.preventDefault();
+    choiceViewServiceLink.addEventListener('click', () => {
       closeChoiceModal(false);
-      if (activeServiceId) openServiceModal(activeServiceId);
     });
 
     closeChoiceBtn.addEventListener('click', () => closeChoiceModal(true));
