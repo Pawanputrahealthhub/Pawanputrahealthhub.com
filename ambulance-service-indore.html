@@ -112,148 +112,53 @@
   </script>
 
   <style>
-    /* Top Scroll Progress Indicator */
     #scrollProgress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
       background: linear-gradient(90deg, #E1251B, #ff6b6b, #E1251B);
-      z-index: 99998;
-      transition: width 0.1s ease-out;
+      z-index: 99998; transition: width 0.1s ease-out;
     }
-
-    /* Full-Website Live Particle Movement Canvas */
-    #siteParticleCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* Animated Ambient Background Blobs */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .blob {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(85px);
-      opacity: 0.42;
-      animation: floatBlob 18s ease-in-out infinite alternate;
-    }
-    .blob-1 {
-      width: 380px;
-      height: 380px;
-      background: rgba(13, 148, 136, 0.12);
-      top: 10%;
-      left: -90px;
-    }
-    .blob-2 {
-      width: 420px;
-      height: 420px;
-      background: rgba(225, 37, 27, 0.10);
-      bottom: 8%;
-      right: -100px;
-      animation-delay: -6s;
-    }
+    #siteParticleCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .ambient-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .blob { position: absolute; border-radius: 9999px; filter: blur(85px); opacity: 0.42; animation: floatBlob 18s ease-in-out infinite alternate; }
+    .blob-1 { width: 380px; height: 380px; background: rgba(13, 148, 136, 0.12); top: 10%; left: -90px; }
+    .blob-2 { width: 420px; height: 420px; background: rgba(225, 37, 27, 0.10); bottom: 8%; right: -100px; animation-delay: -6s; }
     @keyframes floatBlob {
       0% { transform: translate3d(0, 0, 0) scale(1); }
       50% { transform: translate3d(45px, -35px, 0) scale(1.08); }
       100% { transform: translate3d(-30px, 40px, 0) scale(0.95); }
     }
-
-    /* Hero Section with Deep Navy Contrast + Background Image */
     .hero-bg {
       position: relative;
       background-image: linear-gradient(110deg, rgba(15, 23, 42, 0.90) 0%, rgba(15, 23, 42, 0.78) 55%, rgba(59, 10, 10, 0.74) 100%), url('indore-ambulance-bg.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      overflow: hidden;
+      background-size: cover; background-position: center; background-repeat: no-repeat; overflow: hidden;
     }
-
-    /* Scroll Reveal Animations */
-    .reveal-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-up.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Interactive Spotlight & Smooth Lift Card */
-    .spotlight-card {
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-      will-change: transform;
-    }
+    .reveal-up { opacity: 0; transform: translateY(28px); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-up.is-visible { opacity: 1; transform: translateY(0); }
+    .spotlight-card { position: relative; overflow: hidden; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease; will-change: transform; }
     .spotlight-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: radial-gradient(350px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(225, 37, 27, 0.14), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
     }
-    .spotlight-card:hover::before {
-      opacity: 1;
-    }
-    .spotlight-card:hover {
-      transform: translateY(-5px);
-    }
-
-    /* Subtle Shimmer on Primary CTA */
-    .btn-glow {
-      position: relative;
-      overflow: hidden;
-    }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card:hover { transform: translateY(-5px); }
+    .btn-glow { position: relative; overflow: hidden; }
     .btn-glow::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
+      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      transform: skewX(-20deg);
-      animation: btnShine 4.5s infinite;
+      transform: skewX(-20deg); animation: btnShine 4.5s infinite;
     }
-    @keyframes btnShine {
-      0%, 70% { left: -120%; }
-      100% { left: 160%; }
-    }
-
-    .filter-btn.active {
-      background-color: #E1251B;
-      color: #ffffff;
-      border-color: #E1251B;
-    }
+    @keyframes btnShine { 0%, 70% { left: -120%; } 100% { left: 160%; } }
+    .filter-btn.active { background-color: #E1251B; color: #ffffff; border-color: #E1251B; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden pb-20 md:pb-0 relative">
 
-  <!-- Scroll Progress Bar -->
   <div id="scrollProgress"></div>
-
-  <!-- Moving Ambient Background Layer -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
   </div>
-
-  <!-- Full-Website Particle Movement Canvas -->
   <canvas id="siteParticleCanvas" aria-hidden="true"></canvas>
 
   <div id="toastBox" class="fixed top-24 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 text-sm font-medium"></div>
@@ -270,7 +175,7 @@
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-red text-white font-display font-extrabold text-lg">P</span>
+        <img src="logo.png" alt="Pawanputra Health Hub Logo" class="h-10 w-10 object-contain rounded-xl" />
         <div class="leading-tight">
           <span class="font-display font-extrabold text-sm sm:text-base text-slate-900 block">PAWANPUTRA</span>
           <span class="text-[10px] sm:text-[11px] font-bold text-brand-red tracking-wide block uppercase">Ambulance Indore • 24x7</span>
@@ -316,24 +221,19 @@
     </div>
   </div>
 
-  <!-- Hero + Live Book Now Form -->
   <section id="home" class="hero-bg text-white py-12 sm:py-16 relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start relative z-10">
-
       <div class="lg:col-span-7 space-y-5">
         <span class="reveal-up inline-flex items-center gap-2 bg-red-600/25 border border-red-400/40 text-red-200 text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-wider">
           <span class="h-2 w-2 rounded-full bg-red-400 animate-ping"></span>
           Indore 24x7 Fleet • ICU • Dead Body Shifting • Cross-Border
         </span>
-
         <h1 class="reveal-up font-display font-extrabold text-3xl sm:text-5xl leading-[1.14] tracking-tight" style="transition-delay: 80ms;">
           24x7 <span class="text-red-400">Ambulance Service</span> &amp; Dead Body Shifting in Indore
         </h1>
-
         <p class="reveal-up text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl" style="transition-delay: 160ms;">
           15–20 minute dispatch across Indore, <strong>All-India intercity transfers</strong>, aur <strong>Nepal &amp; Bhutan</strong> road coordination. All 7 vehicles — <strong>Force Traveller, Maruti Eeco, Ertiga, Kia Carens, Toyota Innova, Chevrolet Tavera &amp; Force Toofan</strong> — available for patient &amp; mortuary shifting.
         </p>
-
         <div class="reveal-up grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2" style="transition-delay: 220ms;">
           <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3">
             <div class="font-display font-extrabold text-xl text-white">15–20 Min</div>
@@ -352,7 +252,6 @@
             <div class="text-[11px] text-slate-300">India • Nepal • Bhutan</div>
           </div>
         </div>
-
         <div class="reveal-up flex flex-wrap gap-3 pt-2" style="transition-delay: 280ms;">
           <a href="tel:+917898585434" class="btn-glow inline-flex items-center justify-center bg-brand-red hover:bg-brand-redDark text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg transition">
             Emergency Call: +91 7898585434
@@ -363,7 +262,6 @@
         </div>
       </div>
 
-      <!-- Book Now Form -->
       <div id="book-now" class="reveal-up spotlight-card lg:col-span-5 bg-white/95 backdrop-blur-md text-slate-900 rounded-2xl shadow-2xl p-6 sm:p-7 border border-slate-200 scroll-mt-24">
         <div class="flex items-center justify-between mb-4">
           <div>
@@ -372,7 +270,6 @@
           </div>
           <span class="bg-red-50 text-brand-red text-[11px] font-bold px-2.5 py-1 rounded-full">24x7 LIVE</span>
         </div>
-
         <form id="ambulanceBookingForm" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -384,7 +281,6 @@
               <input id="patientPhone" type="tel" required pattern="[0-9+\s-]{10,15}" placeholder="e.g. 98XXXXXXXX" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red" />
             </div>
           </div>
-
           <div>
             <label for="vehicleSelect" class="block text-xs font-bold text-slate-700 mb-1">Select Ambulance Vehicle *</label>
             <select id="vehicleSelect" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-red">
@@ -397,7 +293,6 @@
               <option value="Force Toofan Ambulance (Heavy-Duty / Rural / Shav Vahan)">Force Toofan (Heavy-Duty / Rural / Shav Vahan)</option>
             </select>
           </div>
-
           <div>
             <label for="medicalNeed" class="block text-xs font-bold text-slate-700 mb-1">Service / Setup Required</label>
             <select id="medicalNeed" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-red">
@@ -408,7 +303,6 @@
               <option value="Cross-Border / Intercity Transfer (India / Nepal / Bhutan)">Cross-Border / Intercity (India / Nepal / Bhutan)</option>
             </select>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="pickupLocation" class="block text-xs font-bold text-slate-700 mb-1">Pickup Area / Hospital *</label>
@@ -419,7 +313,6 @@
               <input id="dropLocation" type="text" required placeholder="e.g. Kathmandu, Nepal / Mumbai" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red" />
             </div>
           </div>
-
           <button type="submit" class="w-full bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold text-sm py-3 rounded-xl shadow-md transition">
             Book Now on WhatsApp (Instant Dispatch)
           </button>
@@ -431,7 +324,6 @@
     </div>
   </section>
 
-  <!-- Fleet Section: All 7 Vehicles -->
   <section id="fleet" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20 relative z-10">
     <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
@@ -441,7 +333,6 @@
         </h2>
         <p class="text-sm text-slate-600 mt-1.5">Har gaadi patient transport ke saath-saath dignified Dead Body Shifting / Freezer Box coordination ke liye ready hai.</p>
       </div>
-
       <div class="flex flex-wrap gap-2">
         <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-full border border-slate-300 bg-white text-xs font-bold transition">All (7)</button>
         <button data-filter="city" class="filter-btn px-3.5 py-2 rounded-full border border-slate-300 bg-white text-xs font-bold transition">City &amp; Oxygen</button>
@@ -452,138 +343,107 @@
     </div>
 
     <div id="fleetGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
       <article data-category="icu long mortuary" class="reveal-up spotlight-card fleet-card bg-white/90 backdrop-blur-sm rounded-2xl border-2 border-brand-red shadow-md p-6 flex flex-col justify-between relative">
         <span class="absolute top-4 right-4 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase shadow">Most Booked ICU</span>
         <div>
           <div class="text-xs font-bold text-brand-red uppercase tracking-wider mb-1">01 • ICU, Ventilator &amp; Mortuary</div>
           <h3 class="font-display font-extrabold text-2xl text-slate-900">Force Traveller Ambulance</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            Full mobile ICU with ventilator &amp; monitor; long-distance cabin space se freezer box / mortuary shifting aur cross-border escort ke liye bhi adaptable.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Full mobile ICU with ventilator &amp; monitor; long-distance cabin space se freezer box / mortuary shifting aur cross-border escort ke liye bhi adaptable.</p>
           <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
             <li>✓ Ventilator, Monitor &amp; Oxygen Backup</li>
             <li>✓ Dead Body Shifting / Freezer Box Compatible</li>
             <li>✓ All-India, Nepal &amp; Bhutan Highway Ready</li>
           </ul>
         </div>
-        <button onclick="selectVehicleAndScroll('Force Traveller Ambulance (ICU / Ventilator / Mortuary)')" class="mt-6 w-full bg-brand-red hover:bg-brand-redDark text-white font-bold text-sm py-3 rounded-xl transition">
-          Book Force Traveller Now →
-        </button>
+        <button onclick="selectVehicleAndScroll('Force Traveller Ambulance (ICU / Ventilator / Mortuary)')" class="mt-6 w-full bg-brand-red hover:bg-brand-redDark text-white font-bold text-sm py-3 rounded-xl transition">Book Force Traveller Now →</button>
       </article>
 
       <article data-category="city mortuary" class="reveal-up spotlight-card fleet-card bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200 hover:border-brand-red shadow-sm hover:shadow-lg p-6 flex flex-col justify-between transition">
         <div>
           <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">02 • Quick City / Budget Shifting</div>
           <h3 class="font-display font-extrabold text-2xl text-slate-900">Maruti Eeco Ambulance</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            Narrow lanes aur fast hospital-to-home dispatch. Basic BLS patient transport aur local Dead Body Shifting / Muktidham transfer ke liye economical option.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Narrow lanes aur fast hospital-to-home dispatch. Basic BLS patient transport aur local Dead Body Shifting / Muktidham transfer ke liye economical option.</p>
           <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
             <li>✓ Folding Stretcher + Oxygen Option</li>
             <li>✓ Local Dead Body Shifting Support</li>
             <li>✓ Fast Dispatch in All Indore Zones</li>
           </ul>
         </div>
-        <button onclick="selectVehicleAndScroll('Maruti Eeco Ambulance (BLS / City / Dead Body Shifting)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">
-          Book Eeco Ambulance →
-        </button>
+        <button onclick="selectVehicleAndScroll('Maruti Eeco Ambulance (BLS / City / Dead Body Shifting)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">Book Eeco Ambulance →</button>
       </article>
 
       <article data-category="city long mortuary" class="reveal-up spotlight-card fleet-card bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200 hover:border-brand-red shadow-sm hover:shadow-lg p-6 flex flex-col justify-between transition">
         <div>
           <div class="text-xs font-bold text-sky-700 uppercase tracking-wider mb-1">03 • AC Oxygen &amp; Escort</div>
           <h3 class="font-display font-extrabold text-2xl text-slate-900">Maruti Ertiga Ambulance</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            Smooth AC ride for patient transfer, elderly care, aur nearby district dead body shifting / family escort trips.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Smooth AC ride for patient transfer, elderly care, aur nearby district dead body shifting / family escort trips.</p>
           <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
             <li>✓ Dual AC + Oxygen Cylinder Support</li>
             <li>✓ Dignified Shifting &amp; Escort Seating</li>
             <li>✓ Ideal for MP &amp; Border Corridor Trips</li>
           </ul>
         </div>
-        <button onclick="selectVehicleAndScroll('Maruti Ertiga Ambulance (AC Oxygen / Mortuary Escort)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">
-          Book Ertiga Ambulance →
-        </button>
+        <button onclick="selectVehicleAndScroll('Maruti Ertiga Ambulance (AC Oxygen / Mortuary Escort)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">Book Ertiga Ambulance →</button>
       </article>
 
       <article data-category="city long mortuary" class="reveal-up spotlight-card fleet-card bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200 hover:border-brand-red shadow-sm hover:shadow-lg p-6 flex flex-col justify-between transition">
         <div>
           <div class="text-xs font-bold text-indigo-700 uppercase tracking-wider mb-1">04 • Comfort &amp; Long-Route</div>
           <h3 class="font-display font-extrabold text-2xl text-slate-900">Kia Carens Ambulance</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            Jerk-free cabin for sensitive patient transfers, airport pickups, aur respectful long-route shifting coordination.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Jerk-free cabin for sensitive patient transfers, airport pickups, aur respectful long-route shifting coordination.</p>
           <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
             <li>✓ Clean Cabin + Oxygen Support</li>
             <li>✓ Mortuary / Family Escort Ready</li>
             <li>✓ Intercity &amp; Highway Comfort</li>
           </ul>
         </div>
-        <button onclick="selectVehicleAndScroll('Kia Carens Ambulance (Comfort / Long-Route Shifting)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">
-          Book Kia Carens →
-        </button>
+        <button onclick="selectVehicleAndScroll('Kia Carens Ambulance (Comfort / Long-Route Shifting)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">Book Kia Carens →</button>
       </article>
 
       <article data-category="long icu mortuary" class="reveal-up spotlight-card fleet-card bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200 hover:border-brand-red shadow-sm hover:shadow-lg p-6 flex flex-col justify-between transition">
         <div>
           <div class="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1">05 • VIP Intercity &amp; Cross-Border</div>
           <h3 class="font-display font-extrabold text-2xl text-slate-900">Toyota Innova Ambulance</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            High-endurance highway transfer for long-distance patient shifting, dead body escort, aur Nepal/Bhutan border corridor coordination.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">High-endurance highway transfer for long-distance patient shifting, dead body escort, aur Nepal/Bhutan border corridor coordination.</p>
           <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
             <li>✓ Oxygen + Monitor Setup on Request</li>
             <li>✓ Long-Distance Shifting &amp; Escort</li>
             <li>✓ Mumbai, Delhi, Bengaluru, Nepal &amp; Bhutan</li>
           </ul>
         </div>
-        <button onclick="selectVehicleAndScroll('Toyota Innova Ambulance (VIP Intercity / Cross-Border)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">
-          Book Innova Ambulance →
-        </button>
+        <button onclick="selectVehicleAndScroll('Toyota Innova Ambulance (VIP Intercity / Cross-Border)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">Book Innova Ambulance →</button>
       </article>
 
       <article data-category="long city mortuary" class="reveal-up spotlight-card fleet-card bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200 hover:border-brand-red shadow-sm hover:shadow-lg p-6 flex flex-col justify-between transition">
         <div>
           <div class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">06 • Freezer Box &amp; Mortuary Van</div>
           <h3 class="font-display font-extrabold text-2xl text-slate-900">Tavera Ambulance</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            Wide interior &amp; durable suspension — specially trusted for Dead Body Shifting with Freezer Box, stretcher transport, aur highway runs.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Wide interior &amp; durable suspension — specially trusted for Dead Body Shifting with Freezer Box, stretcher transport, aur highway runs.</p>
           <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
             <li>✓ Spacious Freezer Box / Mortuary Fit</li>
             <li>✓ Reliable Rural &amp; Highway Drive</li>
             <li>✓ Transparent 24x7 Rates</li>
           </ul>
         </div>
-        <button onclick="selectVehicleAndScroll('Chevrolet Tavera Ambulance (Freezer Box / Mortuary Van)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">
-          Book Tavera Ambulance →
-        </button>
+        <button onclick="selectVehicleAndScroll('Chevrolet Tavera Ambulance (Freezer Box / Mortuary Van)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">Book Tavera Ambulance →</button>
       </article>
 
       <article data-category="long city mortuary" class="reveal-up spotlight-card fleet-card bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200 hover:border-brand-red shadow-sm hover:shadow-lg p-6 flex flex-col justify-between md:col-span-2 lg:col-span-1 transition">
         <div>
           <div class="text-xs font-bold text-teal-700 uppercase tracking-wider mb-1">07 • Heavy-Duty &amp; Shav Vahan</div>
           <h3 class="font-display font-extrabold text-2xl text-slate-900">Force Toofan Ambulance</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            High ground clearance aur extra cabin space — village routes, group family escort, aur dignified Dead Body Shifting / Shav Vahan ke liye ideal.
-          </p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">High ground clearance aur extra cabin space — village routes, group family escort, aur dignified Dead Body Shifting / Shav Vahan ke liye ideal.</p>
           <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
             <li>✓ Dead Body Shifting &amp; Freezer Box Ready</li>
             <li>✓ Extra Seating for Relatives</li>
             <li>✓ Strong Inter-District &amp; Border Access</li>
           </ul>
         </div>
-        <button onclick="selectVehicleAndScroll('Force Toofan Ambulance (Heavy-Duty / Rural / Shav Vahan)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">
-          Book Force Toofan →
-        </button>
+        <button onclick="selectVehicleAndScroll('Force Toofan Ambulance (Heavy-Duty / Rural / Shav Vahan)')" class="mt-6 w-full bg-slate-900 hover:bg-brand-red text-white font-bold text-sm py-3 rounded-xl transition">Book Force Toofan →</button>
       </article>
-
     </div>
   </section>
 
-  <!-- All-India, Nepal & Bhutan Routes -->
   <section id="routes" class="py-14 bg-white/85 backdrop-blur-[2px] border-y border-slate-200 scroll-mt-20 relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div class="reveal-up">
@@ -633,11 +493,16 @@
           <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Nepal &amp; Bhutan Routes</h3>
           <p class="text-xs font-bold text-brand-red uppercase tracking-wider mb-1.5">Nepal</p>
           <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-800 mb-4">
-            <span class="bg-white border border-red-200 px-2.5 py-1 rounded-md">Kathmandu</span>
-            <span class="bg-white border border-red-200 px-2.5 py-1 rounded-md">Pokhara</span>
-            <span class="bg-white border border-red-200 px-2.5 py-1 rounded-md">Birgunj</span>
-            <span class="bg-white border border-red-200 px-2.5 py-1 rounded-md">Bhairahawa</span>
-            <span class="bg-white border border-red-200 px-2.5 py-1 rounded-md">Janakpur</span>
+            <a href="ambulance-indore-to-kathmandu.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Kathmandu</a>
+            <a href="ambulance-indore-to-pokhara.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Pokhara</a>
+            <a href="ambulance-indore-to-birgunj.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Birgunj</a>
+            <a href="ambulance-indore-to-sunauli-bhairahawa.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Bhairahawa</a>
+            <a href="ambulance-indore-to-janakpur.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Janakpur</a>
+            <a href="ambulance-indore-to-lumbini.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Lumbini</a>
+            <a href="ambulance-indore-to-butwal.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Butwal</a>
+            <a href="ambulance-indore-to-chitwan.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Chitwan</a>
+            <a href="ambulance-indore-to-nepalgunj.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Nepalgunj</a>
+            <a href="ambulance-indore-to-biratnagar.html" class="bg-white hover:bg-red-50 border border-red-200 px-2.5 py-1 rounded-md transition">Biratnagar</a>
           </div>
           <p class="text-xs font-bold text-brand-red uppercase tracking-wider mb-1.5">Bhutan</p>
           <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-800">
@@ -650,7 +515,6 @@
     </div>
   </section>
 
-  <!-- FAQ -->
   <section id="faq" class="py-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20 relative z-10">
     <div class="reveal-up text-center mb-8">
       <span class="text-xs font-bold uppercase tracking-widest text-brand-red">FAQ</span>
@@ -692,18 +556,12 @@
   </footer>
 
   <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 grid grid-cols-2 gap-2.5 shadow-lg">
-    <a href="tel:+917898585434" class="flex items-center justify-center bg-brand-red text-white font-bold text-xs py-3 rounded-xl">
-      Call +91 7898585434
-    </a>
-    <a href="#book-now" class="flex items-center justify-center bg-whatsapp-600 text-white font-bold text-xs py-3 rounded-xl">
-      Book Now
-    </a>
+    <a href="tel:+917898585434" class="flex items-center justify-center bg-brand-red text-white font-bold text-xs py-3 rounded-xl">Call +91 7898585434</a>
+    <a href="#book-now" class="flex items-center justify-center bg-whatsapp-600 text-white font-bold text-xs py-3 rounded-xl">Book Now</a>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = '917898585434';
-
-    // Mobile Menu
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     if (mobileMenuBtn && mobileMenu) {
@@ -718,34 +576,24 @@
         });
       });
     }
-
-    // Scroll Progress Bar
     const scrollProgress = document.getElementById('scrollProgress');
     window.addEventListener('scroll', function () {
       if (!scrollProgress) return;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      scrollProgress.style.width = pct + '%';
+      scrollProgress.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
     }, { passive: true });
-
-    // Scroll Reveal Animation
     const revealEls = document.querySelectorAll('.reveal-up');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
         });
       }, { threshold: 0.12 });
       revealEls.forEach(function (el) { observer.observe(el); });
     } else {
       revealEls.forEach(function (el) { el.classList.add('is-visible'); });
     }
-
-    // Spotlight & Subtle 3D Tilt
     document.querySelectorAll('.spotlight-card').forEach(function (card) {
       card.addEventListener('mousemove', function (e) {
         const rect = card.getBoundingClientRect();
@@ -753,126 +601,68 @@
         const y = e.clientY - rect.top;
         card.style.setProperty('--mouse-x', x + 'px');
         card.style.setProperty('--mouse-y', y + 'px');
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -3;
-        const rotateY = ((x - centerX) / centerX) * 3;
+        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -3;
+        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 3;
         card.style.transform = `perspective(800px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-5px)`;
       });
-      card.addEventListener('mouseleave', function () {
-        card.style.transform = '';
-      });
+      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
     });
-
-    // Full-Website Live Background Particle Movement
     (function () {
       const canvas = document.getElementById('siteParticleCanvas');
       const heroSection = document.getElementById('home');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let width = 0, height = 0;
-      let particles = [];
+      let width = 0, height = 0, particles = [];
       const mouse = { x: null, y: null };
-
       function resize() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
         const count = window.innerWidth < 640 ? 34 : 68;
-        particles = [];
-        for (let i = 0; i < count; i++) {
-          particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.7,
-            vy: (Math.random() - 0.5) * 0.7,
-            r: Math.random() * 2.2 + 1
-          });
-        }
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width, y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.7, vy: (Math.random() - 0.5) * 0.7, r: Math.random() * 2.2 + 1
+        }));
       }
-
       window.addEventListener('resize', resize);
-      window.addEventListener('mousemove', function (e) {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      }, { passive: true });
-      window.addEventListener('mouseleave', function () {
-        mouse.x = null;
-        mouse.y = null;
-      });
-
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+      window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
       function animate() {
         ctx.clearRect(0, 0, width, height);
         const heroBottom = heroSection ? heroSection.getBoundingClientRect().bottom : 0;
-
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-
+          p.x += p.vx; p.y += p.vy;
           if (p.x < 0 || p.x > width) p.vx *= -1;
           if (p.y < 0 || p.y > height) p.vy *= -1;
-
           const inDarkArea = p.y < heroBottom;
-          const dotColor = inDarkArea ? 'rgba(248, 113, 113, 0.6)' : 'rgba(225, 37, 27, 0.36)';
-          const lineBaseColor = inDarkArea ? '255, 255, 255' : '15, 23, 42';
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = dotColor;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = inDarkArea ? 'rgba(248, 113, 113, 0.6)' : 'rgba(225, 37, 27, 0.36)';
           ctx.fill();
-
           for (let j = i + 1; j < particles.length; j++) {
             const p2 = particles[j];
-            const dx = p.x - p2.x;
-            const dy = p.y - p2.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
             if (dist < 125) {
               ctx.beginPath();
-              ctx.strokeStyle = `rgba(${lineBaseColor}, ${(1 - dist / 125) * (inDarkArea ? 0.18 : 0.11)})`;
-              ctx.lineWidth = 1;
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.stroke();
-            }
-          }
-
-          if (mouse.x !== null && mouse.y !== null) {
-            const mdx = p.x - mouse.x;
-            const mdy = p.y - mouse.y;
-            const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-            if (mdist < 145) {
-              ctx.beginPath();
-              ctx.strokeStyle = `rgba(225, 37, 27, ${(1 - mdist / 145) * 0.42})`;
-              ctx.lineWidth = 1.2;
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(mouse.x, mouse.y);
-              ctx.stroke();
+              ctx.strokeStyle = `rgba(${inDarkArea ? '255, 255, 255' : '15, 23, 42'}, ${(1 - dist / 125) * (inDarkArea ? 0.18 : 0.11)})`;
+              ctx.lineWidth = 1; ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
             }
           }
         }
         requestAnimationFrame(animate);
       }
-
-      resize();
-      animate();
+      resize(); animate();
     })();
-
     function showToast(msg) {
       const box = document.getElementById('toastBox');
-      box.textContent = msg;
-      box.classList.remove('hidden');
+      box.textContent = msg; box.classList.remove('hidden');
       setTimeout(() => box.classList.add('hidden'), 3500);
     }
-
     function selectVehicleAndScroll(vehicleName) {
-      const select = document.getElementById('vehicleSelect');
-      select.value = vehicleName;
+      document.getElementById('vehicleSelect').value = vehicleName;
       document.getElementById('book-now').scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(() => document.getElementById('patientName').focus(), 400);
       showToast('Selected: ' + vehicleName);
     }
-
     const filterBtns = document.querySelectorAll('.filter-btn');
     const fleetCards = document.querySelectorAll('.fleet-card');
     filterBtns.forEach(btn => {
@@ -886,29 +676,27 @@
         });
       });
     });
-
     document.getElementById('ambulanceBookingForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      const name = document.getElementById('patientName').value.trim();
-      const phone = document.getElementById('patientPhone').value.trim();
-      const vehicle = document.getElementById('vehicleSelect').value;
-      const need = document.getElementById('medicalNeed').value;
-      const pickup = document.getElementById('pickupLocation').value.trim();
-      const drop = document.getElementById('dropLocation').value.trim();
-
       const msg =
-        `*24x7 AMBULANCE & SHIFTING BOOKING - INDORE*\n\n` +
-        `*Name:* ${name}\n` +
-        `*Phone:* ${phone}\n` +
-        `*Vehicle:* ${vehicle}\n` +
-        `*Service / Setup:* ${need}\n` +
-        `*Pickup:* ${pickup}\n` +
-        `*Drop (India/Nepal/Bhutan):* ${drop}\n\n` +
-        `Please confirm availability, permits (if cross-border) & dispatch time.`;
+        `*24x7 AMBULANCE & SHIFTING BOOKING - INDORE*
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      showToast('Opening WhatsApp with your booking details...');
-      window.open(url, '_blank', 'noopener,noreferrer');
+` +
+        `*Name:* ${document.getElementById('patientName').value.trim()}
+` +
+        `*Phone:* ${document.getElementById('patientPhone').value.trim()}
+` +
+        `*Vehicle:* ${document.getElementById('vehicleSelect').value}
+` +
+        `*Service / Setup:* ${document.getElementById('medicalNeed').value}
+` +
+        `*Pickup:* ${document.getElementById('pickupLocation').value.trim()}
+` +
+        `*Drop (India/Nepal/Bhutan):* ${document.getElementById('dropLocation').value.trim()}
+
+` +
+        `Please confirm availability, permits (if cross-border) & dispatch time.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     });
   </script>
 </body>
